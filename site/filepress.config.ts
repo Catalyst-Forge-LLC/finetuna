@@ -10,15 +10,14 @@ export default defineFilepressConfig({
 	lede: "Command-line runtime tuner for Ollama",
 	url: 'https://finetuna.net',
 	author: 'Catalyst Forge LLC',
-	logo: '/logo.png',
-	ogImage: '/logo.png',
+	logo: null,
+	ogImage: '/og.png',
 	homePage: 'about',
 	topics: [
 		{ label: 'Guides', tag: 'guides' },
 		{ label: 'Release notes', tag: 'releases' }
 	],
 	nav: [
-		{ label: 'Home', href: '/' },
 		{ label: 'Posts', href: '/writing' },
 		{ label: 'Install', href: '/install' },
 		{ label: 'GitHub', href: github, icon: 'github' }

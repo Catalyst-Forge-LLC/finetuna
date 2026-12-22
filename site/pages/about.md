@@ -4,8 +4,26 @@ description: "Find the largest context window that fits your Ollama model on you
 order: 1
 ---
 
-<section class="value-hero" aria-label="Finetuna overview"><div class="value-intro"><div class="value-headline"><p class="value-kind">Command-line runtime tuner for Ollama</p><h1 class="hero-phrased"><span class="hero-phrase">Find how much context</span> <span class="hero-phrase">your Ollama model</span> <span class="hero-phrase">can use on your GPU.</span></h1></div><div class="value-pitch"><p class="value-lede">Find the largest context window that fits your Ollama model on your GPU without a measured slowdown. Finetuna tests context and runtime settings, checks GPU residency, and saves a named configuration you can reuse.</p><div class="cta-row"><a class="cta cta-primary" href="/install">Install Finetuna</a><a class="cta cta-secondary" href="#settings-example">See settings and a residency check</a></div><p class="value-limit">It changes runtime settings, not model weights. Results apply to the tested model, context, and host load.</p></div></div>
-<figure class="value-proof worked-example" id="settings-example" tabindex="-1">
+<section class="stage" data-scene="fits" aria-label="Finetuna overview">
+<h1>Find how much context your Ollama model can use on your GPU.</h1>
+<p class="lede">Finetuna tests context and runtime settings, checks that the model stays on the GPU, and saves a named configuration you can reuse. It changes runtime settings, not model weights.</p>
+<img class="fish" src="/art/tuna.webp" alt="" width="1500" height="680">
+<div class="gauge">
+<p class="read" aria-live="polite"><span>How much of llama3.2 is on the GPU</span> <strong data-when="fits">100%</strong><strong data-when="spilled" hidden>75%</strong></p>
+<div class="bar" aria-hidden="true"><div></div></div>
+<div class="foot">
+<p data-when="fits">A smaller context of 8,192 tokens fits completely. The settings are saved as llama3.2-ft, so you can reuse them. Example values, not a benchmark.</p>
+<p data-when="spilled" hidden>Part of the model is off the GPU, so other context and batch settings are worth testing. Example values, not a benchmark.</p>
+<div>
+<button type="button" data-set="spilled" data-when="fits">Show it untuned</button>
+<button type="button" data-set="fits" data-when="spilled" hidden>Tune it</button>
+<a class="cta" href="/install">Install Finetuna</a>
+</div>
+</div>
+</div>
+</section>
+
+<figure class="worked-example" id="settings-example" tabindex="-1">
 <figcaption>Keep the settings you checked, then recheck the saved model</figcaption>
 <p class="example-context">Invented Ollama session for llama3.2. Values below illustrate the file and residency messages; they are not measurements from your GPU or recommended settings for every machine.</p>
 <section class="example-step" aria-labelledby="example-step-1">
@@ -25,7 +43,7 @@ PARAMETER num_batch 512</code></pre><p>Create the named variant <code>llama3.2-f
 </section>
 <p class="value-note">These ratios describe residency at check time, not speed or answer quality. Verification loads an existing model; it does not create one. No model weights are trained.</p>
 <p class="example-links"><a href="/install">See the create, check, and verify commands</a></p>
-</figure></section>
+</figure>
 
 The saved Modelfile records `num_ctx`, `num_batch`, and `num_gpu`. Create the named Ollama variant from it, then run that name. Check the CONTEXT column in `ollama ps` instead of assuming a fixed default.
 
@@ -67,3 +85,5 @@ Flags: [install](/install) and the [GitHub README](https://github.com/Catalyst-F
 5. Suggest a name like `gemma4-ctx32k-flash`
 
 Built by [Catalyst Forge LLC](https://www.catalystforge.com).
+
+<script src="/scene.js" defer></script>
