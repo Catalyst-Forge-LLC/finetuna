@@ -4,21 +4,18 @@ description: "Find the largest context window that fits your Ollama model on you
 order: 1
 ---
 
-<section class="stage" data-scene="fits" aria-label="Finetuna overview">
+<section class="stage" data-demo="view=fits" data-view="fits" aria-label="Finetuna overview">
 <h1>Find how much context your Ollama model can use on your GPU.</h1>
 <p class="lede">Finetuna tests context and runtime settings, checks that the model stays on the GPU, and saves a named configuration you can reuse. It changes runtime settings, not model weights.</p>
+<a class="cta" href="/install">Install Finetuna</a>
 <img class="fish" src="/art/tuna.webp" alt="" width="1500" height="680">
 <div class="gauge">
-<p class="read" aria-live="polite"><span>How much of llama3.2 is on the GPU</span> <strong data-when="fits">100%</strong><strong data-when="spilled" hidden>75%</strong></p>
+<div class="switch" role="group" aria-label="Settings"><button type="button" data-set="view=spilled" aria-pressed="false">Before tuning</button><button type="button" data-set="view=fits" aria-pressed="true">After Finetuna</button></div>
+<p class="read" aria-live="polite"><span>How much of llama3.2 is on the GPU</span> <strong data-show="view=fits">100%</strong><strong data-show="view=spilled" hidden>75%</strong></p>
 <div class="bar" aria-hidden="true"><div></div></div>
 <div class="foot">
-<p data-when="fits">A smaller context of 8,192 tokens fits completely. The settings are saved as llama3.2-ft, so you can reuse them. Example values, not a benchmark.</p>
-<p data-when="spilled" hidden>Part of the model is off the GPU, so other context and batch settings are worth testing. Example values, not a benchmark.</p>
-<div>
-<button type="button" data-set="spilled" data-when="fits">Show it untuned</button>
-<button type="button" data-set="fits" data-when="spilled" hidden>Tune it</button>
-<a class="cta" href="/install">Install Finetuna</a>
-</div>
+<p data-show="view=fits">A smaller context of 8,192 tokens fits completely. The settings are saved as llama3.2-ft, so you can reuse them. Example values, not a benchmark.</p>
+<p data-show="view=spilled" hidden>Part of the model is off the GPU, so other context and batch settings are worth testing. Example values, not a benchmark.</p>
 </div>
 </div>
 </section>
@@ -84,6 +81,6 @@ Flags: [install](/install) and the [GitHub README](https://github.com/Catalyst-F
 4. Measure baseline speed; optionally search context that still fits
 5. Suggest a name like `gemma4-ctx32k-flash`
 
-Built by [Catalyst Forge LLC](https://www.catalystforge.com).
+Built by [Catalyst Forge LLC](https://catalystforge.com/tools/).
 
-<script src="/scene.js" defer></script>
+<script src="/demo.js" defer></script>
